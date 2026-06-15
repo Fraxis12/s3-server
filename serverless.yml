@@ -1,0 +1,37 @@
+org: francishuerta
+service: tarea-api-s3
+
+provider:
+  name: aws
+  runtime: python3.13
+  region: us-east-1
+  iam:
+    role: arn:aws:iam::979121676582:role/LabRole
+
+functions:
+  crear_bucket:
+    handler: crear_bucket.lambda_handler
+    events:
+      - http:
+          path: /s3/bucket
+          method: post
+          cors: true
+          integration: lambda
+
+  crear_directorio:
+    handler: crear_directorio.lambda_handler
+    events:
+      - http:
+          path: /s3/bucket/directorio
+          method: post
+          cors: true
+          integration: lambda
+
+  subir_archivo:
+    handler: subir_archivo.lambda_handler
+    events:
+      - http:
+          path: /s3/bucket/directorio/archivo
+          method: post
+          cors: true
+          integration: lambda
